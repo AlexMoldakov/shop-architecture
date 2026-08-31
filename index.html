@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Карта системы интернет-магазина</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@400;600&display=swap">
+
+<style>
+  :root {
+    --ink:        #131a1f;
+    --ink-soft:   #4a575e;
+    --ink-faint:  #7b878d;
+    --ground:     #e9edee;
+    --surface:    #ffffff;
+    --surface-2:  #f3f6f6;
+    --line:       #cbd4d5;
+    --accent:     #0f5f5b;
+    --accent-soft:#d6e6e4;
+    --alert:      #9c4230;
+    --alert-soft: #f3dfda;
+    --external:   #667279;
+
+    --sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    --serif: Spectral, ui-serif, Georgia, serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+    --measure: 68ch;
+    --page: 1180px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink:        #e4eaea;
+      --ink-soft:   #a4b1b3;
+      --ink-faint:  #78878a;
+      --ground:     #0e1315;
+      --surface:    #161d20;
+      --surface-2:  #1c2427;
+      --line:       #2f3a3d;
+      --accent:     #57b3ab;
+      --accent-soft:#173330;
+      --alert:      #d4826f;
+      --alert-soft: #33201b;
+      --external:   #8b979c;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ink:        #e4eaea;
+    --ink-soft:   #a4b1b3;
+    --ink-faint:  #78878a;
+    --ground:     #0e1315;
+    --surface:    #161d20;
+    --surface-2:  #1c2427;
+    --line:       #2f3a3d;
+    --accent:     #57b3ab;
+    --accent-soft:#173330;
+    --alert:      #d4826f;
+    --alert-soft: #33201b;
+    --external:   #8b979c;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 56px 28px 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  /* ---------- header ---------- */
+
+  header { display: flex; flex-direction: column; gap: 18px; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(34px, 5vw, 50px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .lede {
+    max-width: var(--measure);
+    color: var(--ink-soft);
+    margin: 0;
+    font-size: 17px;
+  }
+
+  .tally {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .chip {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    padding: 5px 11px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--surface);
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .chip b { font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .chip.is-blocked { border-color: var(--alert); background: var(--alert-soft); color: var(--alert); }
+  .chip.is-blocked b { color: var(--alert); }
+
+  /* ---------- section headings ---------- */
+
+  h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 27px;
+    line-height: 1.2;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .section-note {
+    max-width: var(--measure);
+    color: var(--ink-soft);
+    margin: 0 0 26px;
+    font-size: 15.5px;
+  }
+
+  /* ---------- figure ---------- */
+
+  figure { margin: 0; }
+
+  .figframe {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 22px;
+    overflow-x: auto;
+  }
+
+  .figframe svg { display: block; min-width: 900px; max-width: 100%; height: auto; }
+
+  figcaption {
+    margin-top: 14px;
+    color: var(--ink-faint);
+    font-size: 14px;
+    max-width: var(--measure);
+  }
+
+  /* svg typography */
+  .n-title { font-family: var(--sans); font-size: 13px; font-weight: 500; fill: var(--ink); }
+  .n-sub   { font-family: var(--mono); font-size: 10.5px; fill: var(--ink-faint); }
+  .zone-l  { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; fill: var(--ink-faint); text-transform: uppercase; }
+  .edge-l  { font-family: var(--mono); font-size: 10.5px; fill: var(--ink-soft); }
+  .edge-l.acc { fill: var(--accent); }
+  .edge-l.alr { fill: var(--alert); }
+
+  /* ---------- integration cards ---------- */
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 20px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card.is-blocked { border-color: var(--alert); }
+
+  .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+
+  .card h3 {
+    font-family: var(--sans);
+    font-size: 16.5px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.005em;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+  .tag.core { color: var(--accent); }
+  .tag.risk { color: var(--alert); }
+
+  .card p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+
+  .io { display: flex; flex-direction: column; gap: 7px; margin: 0; }
+  .io div { display: grid; grid-template-columns: 78px 1fr; gap: 10px; align-items: start; }
+  .io dt {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-top: 2px;
+  }
+  .io dd { margin: 0; font-size: 14px; }
+
+  .flag {
+    font-size: 13.5px;
+    color: var(--alert);
+    background: var(--alert-soft);
+    border-left: 2px solid var(--alert);
+    padding: 8px 11px;
+  }
+
+  /* ---------- step timeline ---------- */
+
+  .steps { display: flex; flex-direction: column; gap: 0; counter-reset: step; }
+  .step {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .step:last-child { border-bottom: none; }
+  .step::before {
+    counter-increment: step;
+    content: counter(step);
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .step h4 { margin: 0 0 4px; font-size: 15.5px; font-weight: 600; }
+  .step p { margin: 0; font-size: 14.5px; color: var(--ink-soft); max-width: var(--measure); }
+  .step .who {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.07em;
+    text-transform: uppercase; color: var(--ink-faint); margin-left: 8px;
+  }
+  .tech { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tech span {
+    font-family: var(--mono); font-size: 11px;
+    padding: 2px 8px; border: 1px solid var(--line); border-radius: 2px;
+    background: var(--surface-2); color: var(--ink-soft); white-space: nowrap;
+  }
+  .tech span.ours { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+  /* ---------- forks table ---------- */
+
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); }
+
+  table { border-collapse: collapse; width: 100%; min-width: 620px; }
+
+  th, td {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14.5px;
+    vertical-align: top;
+  }
+  th {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 400;
+    background: var(--surface-2);
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  td.q { font-family: var(--mono); font-size: 13px; color: var(--accent); white-space: nowrap; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    color: var(--ink-faint);
+    font-size: 13.5px;
+    font-family: var(--mono);
+  }
+
+  a { color: var(--accent); }
+  a:focus-visible, .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Проектирование архитектуры e-commerce</div>
+    <h1>Карта системы интернет-магазина</h1>
+    <p class="lede">
+      Интернет-магазин косметики на Vendure и Payload с восемью внешними системами.
+      Здесь собрано всё: кто кого вызывает, что делает каждая интеграция, на чём писать
+      витрину и где это разворачивать. Красным отмечено то, что упирается во внешние
+      условия — неподтверждённый источник остатков и недоступный из России реестр образов.
+    </p>
+    <div class="tally">
+      <span class="chip">Узлов <b>32</b></span>
+      <span class="chip">Связей <b>26</b></span>
+      <span class="chip">Внешних систем <b>8</b></span>
+      <span class="chip is-blocked">Заблокировано <b>3</b></span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Что это вообще такое</h2>
+    <p class="section-note">
+      Словарь перед схемой: что делает каждый инструмент и как он разговаривает
+      с нашим бэкендом. Без этого дальше читать бесполезно.
+    </p>
+
+    <figure style="margin-bottom:26px">
+      <div class="figframe">
+        <svg viewBox="0 0 940 210" role="img"
+             aria-label="Два способа связи: запрос-ответ, когда мы спрашиваем чужую систему и ждём ответа, и вебхук, когда чужая система сама стучится к нам при событии.">
+          <defs>
+            <marker id="w-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <text class="zone-l" x="20" y="24">Мы спрашиваем — нам отвечают</text>
+          <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2">
+            <rect x="20" y="40" width="200" height="46" rx="2"/>
+            <rect x="480" y="40" width="200" height="46" rx="2"/>
+          </g>
+          <text class="n-title" x="120" y="68" text-anchor="middle">Наш бэкенд</text>
+          <text class="n-title" x="580" y="61" text-anchor="middle">Внешняя система</text>
+          <text class="n-sub"   x="580" y="78" text-anchor="middle">любая из схемы ниже</text>
+          <g fill="none" stroke="currentColor" stroke-width="1.3" color="var(--ink-soft)">
+            <path d="M220 55 L474 55" marker-end="url(#w-ar)"/>
+            <path d="M480 74 L226 74" marker-end="url(#w-ar)"/>
+          </g>
+          <text class="edge-l" x="252" y="48">СДЭК: какие ПВЗ в Москве? · Mindbox: отправь код на номер</text>
+          <text class="edge-l" x="252" y="90">список адресов · «код отправлен»</text>
+          <text class="edge-l" x="700" y="102">мы инициируем · ждём ответа</text>
+
+          <text class="zone-l" x="20" y="146">Вебхук: нам сообщают сами</text>
+          <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2">
+            <rect x="20" y="156" width="200" height="46" rx="2"/>
+            <rect x="480" y="156" width="200" height="46" rx="2"/>
+          </g>
+          <text class="n-title" x="120" y="184" text-anchor="middle">Наш бэкенд</text>
+          <text class="n-title" x="580" y="184" text-anchor="middle">СДЭК, CloudPayments, 1С</text>
+          <g fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 4" color="var(--accent)">
+            <path d="M480 179 L226 179" marker-end="url(#w-ar)" stroke="var(--accent)"/>
+          </g>
+          <text class="edge-l acc" x="252" y="171">заказ передан курьеру</text>
+          <text class="edge-l" x="700" y="179">событие · мы просто слушаем</text>
+        </svg>
+      </div>
+      <figcaption>
+        Две трети интеграций устроены так: часть данных мы запрашиваем сами, часть
+        прилетает вебхуком, когда на той стороне что-то произошло. Для вебхука нужен
+        адрес, доступный из интернета — поэтому статусы заказов не будут работать
+        на ноутбуке разработчика без туннеля.
+      </figcaption>
+    </figure>
+
+    <div class="cards">
+
+      <article class="card">
+        <div class="card-head"><h3>Vendure</h3><span class="tag core">Движок магазина</span></div>
+        <p><b>Мотор без кузова.</b> Это не сайт — это программа, которая знает всё про торговлю:
+        какие есть товары, что лежит в чьей корзине, сколько стоит со скидкой, в каком состоянии
+        заказ, кто покупатель.</p>
+        <p>Страниц она не рисует. Наружу отдаёт только данные — витрина спрашивает
+        «дай товары категории кремы», получает список и рисует его сама. Поэтому дизайн
+        может быть любым: движок к внешности не привязан.</p>
+        <dl class="io">
+          <div><dt>В комплекте</dt><dd>админка, где контент-менеджер заводит товары, коллекции и акции</dd></div>
+          <div><dt>Расширяется</dt><dd>плагинами: наш код встраивается внутрь и добавляет оплату, доставку, вход по телефону</dd></div>
+          <div><dt>Бесплатен</dt><dd>open source, лицензионных платежей нет</dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Корзина = заказ</h3><span class="tag core">Как думает Vendure</span></div>
+        <p>Главная непривычная вещь. Отдельной «корзины» в Vendure нет: как только покупатель
+        кладёт первый товар, создаётся <b>заказ</b> в состоянии «набирается».</p>
+        <p>Дальше этот же заказ переходит из состояния в состояние — «оформляется оплата»,
+        «оплачен», «отправлен», «доставлен». То есть корзина и заказ — одна и та же запись
+        на разных этапах жизни, и история не теряется.</p>
+        <div class="flag">Побочный эффект: у покупателя может быть только одна активная корзина. Гостевую при входе Vendure сам сливает с корзиной аккаунта.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Payload</h3><span class="tag core">Редактор текстов</span></div>
+        <p><b>Админка для всего, что не товар.</b> Тексты о бренде, описания систем ухода,
+        контакты, баннеры. Маркетолог собирает страницу из готовых блоков и жмёт «сохранить»,
+        разработчик для этого не нужен.</p>
+        <p>Устроена так же, как Vendure: страниц не рисует, отдаёт содержимое витрине данными.
+        Тоже бесплатна.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Next.js</h3><span class="tag core">Сама витрина</span></div>
+        <p><b>То единственное, что видит покупатель.</b> Собирает страницу из данных Vendure
+        и текстов Payload.</p>
+        <p>Важная деталь: страницу он собирает <b>на сервере</b> и отдаёт браузеру готовой.
+        Это нужно поисковикам — робот Яндекса не станет ждать, пока страница дорисуется
+        в браузере, а магазину без поиска жить нечем. В браузере страница потом «оживает»:
+        начинают работать фильтры, корзина, счётчики.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>СДЭК</h3><span class="tag">Доставка и склад</span></div>
+        <p>Обычный веб-сервис: наш бэкенд шлёт ему запросы и получает ответы.
+        Сначала логинимся парой ключей и получаем <b>токен — пропуск, живущий шесть минут</b>;
+        с ним и ходим за данными.</p>
+        <dl class="io">
+          <div><dt>Спрашиваем</dt><dd>пункты выдачи в городе, стоимость доставки, создаём отправление после оплаты</dd></div>
+          <div><dt>Слушаем</dt><dd>вебхук: заказ собран, поехал, готов к выдаче, вручён</dd></div>
+        </dl>
+        <p>Товары физически лежат на складе СДЭК — они собирают заказ и везут покупателю.
+        Мы им не звоним за каждым остатком: раз в 15 минут забираем все и держим у себя,
+        иначе каталог будет открываться секундами.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>CloudPayments</h3><span class="tag">Приём денег</span></div>
+        <p>Форма оплаты, которая всплывает поверх нашей страницы. Номер карты покупатель
+        вводит в неё, и карта уходит <b>напрямую в CloudPayments — наш сервер её не видит
+        и не хранит</b>. Так и надо: хранить карты у себя означает отдельную сертификацию.</p>
+        <p>Когда деньги списаны, CloudPayments стучится к нам вебхуком: «оплата такая-то
+        прошла». Вот на этот сигнал мы и создаём отправление в СДЭК.</p>
+        <div class="flag">Вебхук может прийти дважды — сеть есть сеть. Поэтому обработчик обязан узнавать повтор и не создавать второе отправление.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Mindbox</h3><span class="tag">Письма и коды</span></div>
+        <p>Отвечает за всё, что уходит покупателю текстом: код для входа по телефону,
+        подтверждение почты, письмо о заказе, рассылки, позже — бонусы.</p>
+        <p>Мы сообщаем ему события — «зарегистрировался», «оформил заказ», — а он сам решает,
+        что и когда отправить. Своих SMS-каналов у него нет: он передаёт сообщение
+        оператору-посреднику, тот доставляет.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>1С</h3><span class="tag">Учёт клиента</span></div>
+        <p>Программа, в которой у проекта ведётся товар: артикулы, названия, категории,
+        вес, габариты, цены. Это первоисточник — мы ничего там не меняем, только получаем.</p>
+        <p>Схема обмена простая: в 1С поменяли карточку товара — она сама сообщает нам
+        вебхуком, мы обновляем копию у себя. Мы её не опрашиваем.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>PostgreSQL, Redis, S3</h3><span class="tag">Хранилища</span></div>
+        <p>Три хранилища — три разных вида данных. Всё это <b>не наши программы,
+        а место, где живут данные наших программ</b>. Физически всё — на площадке
+        Reg.ru, в России (требование закона о персональных данных).</p>
+        <dl class="io">
+          <div><dt>PostgreSQL</dt><dd>база данных: товары, заказы, клиенты — всё важное. <b>Где лежит:</b> заказываем у Reg.ru готовый «managed»-кластер — они сами следят за ним, делают бэкапы и обновления, мы только подключаемся строкой доступа. Баз будет две: одна для Vendure, одна для Payload</dd></div>
+          <div><dt>Redis</dt><dd>быстрая память: очередь задач и общий кеш для нескольких серверов. <b>Где лежит:</b> у Reg.ru готового Redis нет — ставим сами на арендованный сервер (VPS) рядом с приложениями, это одна команда в Docker</dd></div>
+          <div><dt>S3</dt><dd>склад файлов: фото и видео товаров. <b>Где лежит:</b> готовая услуга Reg.ru «Объектное хранилище» — заводим бакет (папку) и получаем ключи доступа; Vendure и Payload складывают туда файлы сами, покупатель получает картинки по прямым ссылкам</dd></div>
+        </dl>
+        <p>Как это выглядит на сервере: арендуем у Reg.ru виртуальные машины, на них
+        в Docker-контейнерах крутятся наши приложения (витрина, Vendure, Payload, Redis),
+        а база и файлы — отдельными услугами Reg.ru рядом. Картинка целиком —
+        в разделе «Где это живёт» ниже.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Яндекс Метрика</h3><span class="tag">Статистика</span></div>
+        <p>Считает, что делают люди на сайте. Для магазина включается особый режим —
+        витрина сообщает ей «товар посмотрели», «положили в корзину», «купили»,
+        и в отчётах видно всю воронку продаж, а не просто число посещений.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Как это работает целиком</h2>
+    <p class="section-note">
+      Браузер видит только две системы: Vendure за товарами и заказами, Payload за контентом.
+      Всё остальное спрятано за бэкендом — интеграции живут плагинами внутри Vendure,
+      а не отдельным сервисом. Единственное исключение — платёжная форма: карточные данные
+      идут в CloudPayments напрямую, минуя наш сервер, и это сделано намеренно.
+    </p>
+
+    <figure>
+      <div class="figframe">
+        <svg viewBox="0 0 1120 800" role="img"
+             aria-label="Схема архитектуры проекта: витрина обращается к Vendure Shop API и Payload CMS; плагины внутри Vendure ходят в СДЭК, CloudPayments, Mindbox и принимают вебхуки 1С; джоб остатков упирается в СДЭК Фулфилмент.">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+            </marker>
+            <marker id="ar-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+            </marker>
+            <marker id="ar-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="var(--alert)"/>
+            </marker>
+          </defs>
+
+          <!-- zones -->
+          <g fill="var(--surface-2)" stroke="var(--line)" stroke-width="1">
+            <rect x="16"  y="46" width="228" height="470" rx="3"/>
+            <rect x="288" y="46" width="316" height="620" rx="3"/>
+            <rect x="648" y="46" width="150" height="470" rx="3"/>
+            <rect x="842" y="46" width="262" height="700" rx="3"/>
+          </g>
+          <g class="zone-l">
+            <text x="30"  y="34">Витрина</text>
+            <text x="302" y="34">Бэкенд</text>
+            <text x="662" y="34">Данные</text>
+            <text x="856" y="34">Внешние системы</text>
+          </g>
+
+          <!-- ===== column 1: storefront ===== -->
+          <g stroke="var(--ink)" stroke-width="1.2" fill="var(--surface)">
+            <rect x="36" y="66"  width="188" height="44" rx="2"/>
+            <rect x="36" y="150" width="188" height="86" rx="2"/>
+            <rect x="36" y="276" width="188" height="44" rx="2"/>
+            <rect x="36" y="360" width="188" height="58" rx="2"/>
+          </g>
+          <text class="n-title" x="130" y="93"  text-anchor="middle">Браузер покупателя</text>
+
+          <text class="n-title" x="130" y="176" text-anchor="middle">Страницы магазина</text>
+          <text class="n-sub"   x="130" y="196" text-anchor="middle">каталог · товар · корзина</text>
+          <text class="n-sub"   x="130" y="212" text-anchor="middle">оформление · мои заказы</text>
+          <text class="n-sub"   x="130" y="228" text-anchor="middle">профиль</text>
+
+          <text class="n-title" x="130" y="303" text-anchor="middle">Контентные страницы</text>
+
+          <text class="n-title" x="130" y="384" text-anchor="middle">Платёжная форма</text>
+          <text class="n-sub"   x="130" y="402" text-anchor="middle">виджет CloudPayments</text>
+
+          <!-- ===== column 2: backend ===== -->
+          <g stroke="var(--ink)" stroke-width="1.2" fill="var(--surface)">
+            <rect x="308" y="66"  width="276" height="44" rx="2"/>
+            <rect x="308" y="150" width="276" height="58" rx="2"/>
+            <rect x="308" y="596" width="276" height="52" rx="2"/>
+          </g>
+          <text class="n-title" x="446" y="86"  text-anchor="middle">Vendure Shop API</text>
+          <text class="n-sub"   x="446" y="102" text-anchor="middle">GraphQL для витрины</text>
+          <text class="n-title" x="446" y="176" text-anchor="middle">Vendure Core</text>
+          <text class="n-sub"   x="446" y="194" text-anchor="middle">заказы · каталог · акции · клиенты</text>
+          <text class="n-title" x="446" y="620" text-anchor="middle">Payload CMS</text>
+          <text class="n-sub"   x="446" y="638" text-anchor="middle">контент · блоки · заявки B2B</text>
+
+          <!-- plugin frame -->
+          <rect x="308" y="246" width="276" height="308" rx="3"
+                fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <text class="n-sub" x="322" y="266" fill="var(--accent)">ПЛАГИНЫ VENDURE</text>
+
+          <g stroke="var(--ink)" stroke-width="1.1" fill="var(--surface)">
+            <rect x="324" y="278" width="244" height="40" rx="2"/>
+            <rect x="324" y="330" width="244" height="40" rx="2"/>
+            <rect x="324" y="382" width="244" height="40" rx="2"/>
+            <rect x="324" y="434" width="244" height="40" rx="2"/>
+          </g>
+          <rect x="324" y="486" width="244" height="52" rx="2" fill="var(--alert-soft)" stroke="var(--alert)" stroke-width="1.4"/>
+
+          <text class="n-title" x="446" y="296" text-anchor="middle">Плагин CloudPayments</text>
+          <text class="n-sub"   x="446" y="311" text-anchor="middle">платёж · возврат · вебхуки</text>
+
+          <text class="n-title" x="446" y="348" text-anchor="middle">Плагин Mindbox</text>
+          <text class="n-sub"   x="446" y="363" text-anchor="middle">OTP · события клиента</text>
+
+          <text class="n-title" x="446" y="400" text-anchor="middle">Плагин 1С</text>
+          <text class="n-sub"   x="446" y="415" text-anchor="middle">приём вебхуков товара</text>
+
+          <text class="n-title" x="446" y="452" text-anchor="middle">Плагин СДЭК</text>
+          <text class="n-sub"   x="446" y="467" text-anchor="middle">ПВЗ · тариф · заказ · статусы</text>
+
+          <text class="n-title" x="446" y="508" text-anchor="middle" fill="var(--alert)">Джоб остатков</text>
+          <text class="n-sub"   x="446" y="524" text-anchor="middle" fill="var(--alert)">каждые 15 мин · ретраи 15/30/60</text>
+
+          <!-- ===== column 3: data ===== -->
+          <g stroke="var(--ink)" stroke-width="1.2" fill="var(--surface)">
+            <rect x="666" y="150" width="116" height="52" rx="2"/>
+            <rect x="666" y="276" width="116" height="52" rx="2"/>
+            <rect x="666" y="596" width="116" height="52" rx="2"/>
+          </g>
+          <text class="n-title" x="724" y="172" text-anchor="middle">PostgreSQL</text>
+          <text class="n-sub"   x="724" y="189" text-anchor="middle">Vendure</text>
+          <text class="n-title" x="724" y="298" text-anchor="middle">S3</text>
+          <text class="n-sub"   x="724" y="315" text-anchor="middle">фото и видео</text>
+          <text class="n-title" x="724" y="618" text-anchor="middle">PostgreSQL</text>
+          <text class="n-sub"   x="724" y="635" text-anchor="middle">Payload</text>
+
+          <!-- ===== column 4: external ===== -->
+          <g stroke="var(--external)" stroke-width="1.2" fill="var(--surface)">
+            <rect x="862" y="66"  width="224" height="44" rx="2"/>
+            <rect x="862" y="130" width="224" height="44" rx="2"/>
+            <rect x="862" y="278" width="224" height="44" rx="2"/>
+            <rect x="862" y="342" width="224" height="44" rx="2"/>
+            <rect x="862" y="406" width="224" height="44" rx="2"/>
+            <rect x="862" y="596" width="224" height="44" rx="2"/>
+            <rect x="862" y="672" width="224" height="44" rx="2"/>
+          </g>
+          <rect x="862" y="486" width="224" height="52" rx="2" fill="var(--alert-soft)" stroke="var(--alert)" stroke-width="1.4"/>
+
+          <text class="n-title" x="974" y="93"  text-anchor="middle">CloudPayments</text>
+          <text class="n-title" x="974" y="150" text-anchor="middle">CloudKassir</text>
+          <text class="n-sub"   x="974" y="165" text-anchor="middle">чеки в ФНС</text>
+          <text class="n-title" x="974" y="298" text-anchor="middle">Mindbox</text>
+          <text class="n-sub"   x="974" y="313" text-anchor="middle">OTP · рассылки · лояльность</text>
+          <text class="n-title" x="974" y="362" text-anchor="middle">SMS-провайдер</text>
+          <text class="n-sub"   x="974" y="377" text-anchor="middle">SMPP · агрегатор не выбран</text>
+          <text class="n-title" x="974" y="426" text-anchor="middle">1С</text>
+          <text class="n-sub"   x="974" y="441" text-anchor="middle">товары · цены · габариты</text>
+          <text class="n-title" x="974" y="510" text-anchor="middle" fill="var(--alert)">СДЭК Фулфилмент</text>
+          <text class="n-sub"   x="974" y="526" text-anchor="middle" fill="var(--alert)">остатки · API не подтверждён</text>
+          <text class="n-title" x="974" y="618" text-anchor="middle">СДЭК Доставка</text>
+          <text class="n-sub"   x="974" y="633" text-anchor="middle">ПВЗ · тарифы · заказы</text>
+          <text class="n-title" x="974" y="694" text-anchor="middle">Яндекс Метрика</text>
+          <text class="n-sub"   x="974" y="709" text-anchor="middle">события ecommerce</text>
+
+          <!-- ===== edges ===== -->
+          <g fill="none" stroke="currentColor" stroke-width="1.2" color="var(--ink-soft)">
+            <!-- browser -> pages / content -->
+            <path d="M130 110 L130 150" marker-end="url(#ar)"/>
+            <path d="M60 110 L60 298 L36 298" marker-end="url(#ar)"/>
+            <!-- pages -> shop api -->
+            <path d="M224 176 L308 90" marker-end="url(#ar)"/>
+            <!-- pages -> S3 -->
+            <path d="M224 214 L268 214 L268 736 L640 736 L640 302 L666 302" marker-end="url(#ar)"/>
+            <!-- content -> payload -->
+            <path d="M224 298 L268 298 L268 622 L308 622" marker-end="url(#ar)"/>
+            <!-- pages -> widget -->
+            <path d="M130 236 L130 360" marker-end="url(#ar)"/>
+            <!-- shop -> core -->
+            <path d="M446 110 L446 150" marker-end="url(#ar)"/>
+            <!-- core -> plugins -->
+            <path d="M446 208 L446 246" marker-end="url(#ar)"/>
+            <!-- core -> db -->
+            <path d="M584 176 L666 176" marker-end="url(#ar)"/>
+            <!-- payload -> db, s3 -->
+            <path d="M584 622 L666 622" marker-end="url(#ar)"/>
+            <path d="M584 604 L620 604 L620 318 L666 318" marker-end="url(#ar)"/>
+          </g>
+
+          <!-- accented: our calls out -->
+          <g fill="none" stroke="var(--accent)" stroke-width="1.4" color="var(--accent)">
+            <path d="M568 298 L862 288" marker-end="url(#ar-a)"/>
+            <path d="M568 350 L862 300" marker-end="url(#ar-a)"/>
+            <path d="M568 454 L820 454 L820 618 L862 618" marker-end="url(#ar-a)"/>
+            <!-- widget -> cloudpayments, bypassing our server -->
+            <path d="M224 389 L252 389 L252 764 L1100 764 L1100 88 L1086 88" marker-end="url(#ar-a)"/>
+          </g>
+
+          <!-- alert: stock -->
+          <g fill="none" stroke="var(--alert)" stroke-width="1.6" color="var(--alert)">
+            <path d="M568 512 L862 512" marker-end="url(#ar-r)"/>
+            <path d="M330 486 L330 220 L308 220" marker-end="url(#ar-r)"/>
+          </g>
+
+          <!-- dashed: inbound events -->
+          <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" color="var(--ink-soft)">
+            <path d="M862 100 L700 100 L700 130 L588 130 L588 290 L568 290" marker-end="url(#ar)"/>
+            <path d="M862 636 L806 636 L806 470 L568 470" marker-end="url(#ar)"/>
+            <path d="M862 420 L700 420 L700 402 L568 402" marker-end="url(#ar)"/>
+            <path d="M224 190 L252 190 L252 748 L1092 748 L1092 686 L1086 686" marker-end="url(#ar)"/>
+          </g>
+
+          <!-- external chains -->
+          <g fill="none" stroke="var(--external)" stroke-width="1.2" color="var(--external)">
+            <path d="M974 110 L974 130" marker-end="url(#ar)"/>
+            <path d="M974 322 L974 342" marker-end="url(#ar)"/>
+          </g>
+
+          <!-- edge labels -->
+          <g class="edge-l">
+            <text x="240" y="146">GraphQL</text>
+            <text x="140" y="256">открыть оплату</text>
+            <text x="596" y="170">заказы, товары</text>
+            <text x="452" y="238">вся логика</text>
+            <text x="452" y="140">запросы витрины</text>
+            <text x="596" y="616">контент</text>
+            <text x="300" y="732">картинки напрямую</text>
+          </g>
+          <g class="edge-l acc">
+            <text x="640" y="278">платёж, возврат</text>
+            <text x="640" y="330">OTP, события</text>
+            <text x="640" y="446">ПВЗ, тариф, заказ</text>
+            <text x="470" y="760">карточные данные — мимо нашего сервера</text>
+          </g>
+          <g class="edge-l alr">
+            <text x="640" y="504">остатки по SKU</text>
+            <text x="336" y="240">stockOnHand</text>
+          </g>
+          <g class="edge-l">
+            <text x="612" y="126">вебхуки платежа</text>
+            <text x="700" y="464">вебхук статуса</text>
+            <text x="700" y="414">вебхук товара</text>
+            <text x="470" y="744">события ecommerce</text>
+            <text x="984" y="124">чек</text>
+            <text x="984" y="336">SMS</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>
+        Сплошная линия — синхронный вызов, бирюзовая — обращение наружу, пунктир — входящее
+        событие или вебхук, красная — путь, который упирается в неподтверждённый API остатков.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Что делает каждая система</h2>
+    <p class="section-note">
+      Восемь внешних систем и две наши. Для каждой — что она закрывает, что мы ей отправляем
+      и что получаем обратно.
+    </p>
+
+    <div class="cards">
+
+      <article class="card">
+        <div class="card-head"><h3>Vendure</h3><span class="tag core">Ядро · 3.7.2</span></div>
+        <p>Каталог, корзина, заказы, акции, клиенты. Корзина — это заказ в состоянии
+        <span style="font-family:var(--mono);font-size:13px">AddingItems</span>, отдельной сущности нет.
+        Фильтры делаются фасетами, системы ухода — коллекциями, промокоды — акциями с купоном.</p>
+        <dl class="io">
+          <div><dt>Отдаёт</dt><dd>Shop API для витрины, Admin API и Dashboard для контент-менеджера</dd></div>
+          <div><dt>Держит</dt><dd>PostgreSQL: товары, заказы, клиенты, движения остатков</dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Payload CMS</h3><span class="tag core">Контент</span></div>
+        <p>Тексты о компании и бренде, системы ухода, контакты, блоки лендингов. Здесь же
+        до появления CRM живут заявки от дистрибьюторов, косметологов, блогеров и СМИ.</p>
+        <dl class="io">
+          <div><dt>Отдаёт</dt><dd>REST и GraphQL для контентных страниц</dd></div>
+          <div><dt>Держит</dt><dd>Отдельную базу и медиа в S3</dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>СДЭК Доставка</h3><span class="tag">API 2.0</span></div>
+        <p>Список пунктов выдачи по городу, расчёт тарифа, создание отправления после оплаты,
+        отмена и статусы. Токен живёт шесть минут. Есть тестовый контур — можно начать
+        до боевого договора.</p>
+        <dl class="io">
+          <div><dt>Шлём</dt><dd>Город и запрос ПВЗ, состав заказа с весом и габаритами, отмену</dd></div>
+          <div><dt>Получаем</dt><dd>Список ПВЗ, стоимость доставки, вебхук смены статуса</dd></div>
+        </dl>
+      </article>
+
+      <article class="card is-blocked">
+        <div class="card-head"><h3>СДЭК Фулфилмент</h3><span class="tag risk">Блокер</span></div>
+        <p>Склад и остатки. Это отдельный продукт со своим кабинетом — не тот API, что доставка.
+        На нём держится вся логика наличия: метка «нет в наличии» в каталоге, запрет положить
+        в корзину больше, чем есть, и финальная проверка перед оплатой.</p>
+        <div class="flag">
+          В API доставки метода получения остатков нет. Документацию фулфилмент-API нужно
+          получить у СДЭК и убедиться, что метод «остатки по SKU» существует.
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>CloudPayments</h3><span class="tag">Эквайринг</span></div>
+        <p>Карты, СБП, SberPay, Mir Pay. Одностадийная схема. Сохранённые карты — штатная
+        оплата по токену. Повторный запрос защищён заголовком
+        <span style="font-family:var(--mono);font-size:13px">X-Request-ID</span>.</p>
+        <dl class="io">
+          <div><dt>Шлём</dt><dd>Сумму и состав заказа для чека, запрос возврата по транзакции</dd></div>
+          <div><dt>Получаем</dt><dd>Вебхуки Check, Pay, Fail, Refund и токен карты</dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>CloudKassir</h3><span class="tag">54-ФЗ</span></div>
+        <p>Облачная касса самого CloudPayments. Пробивает чек и отправляет его в ФНС
+        и покупателю на почту, поддерживает частичный возврат. Отдельной интеграции
+        не требует — работает в связке с эквайрингом.</p>
+        <dl class="io">
+          <div><dt>Стоит</dt><dd>2 900 ₽/мес плюс фискальный накопитель</dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Mindbox</h3><span class="tag">Коммуникации</span></div>
+        <p>Одноразовые коды для входа по телефону и подтверждения почты, транзакционные
+        и маркетинговые рассылки, программа лояльности вторым этапом.</p>
+        <dl class="io">
+          <div><dt>Шлём</dt><dd>Регистрацию, вход, оформление заказа, операции с бонусами</dd></div>
+          <div><dt>Получаем</dt><dd>Доставку кода, статусы рассылок, расчёт бонусов</dd></div>
+        </dl>
+        <div class="flag">Имя отправителя SMS Mindbox не регистрирует — это отдельно у операторов, 2–3 недели.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>SMS-провайдер</h3><span class="tag">Не выбран</span></div>
+        <p>Транспорт под Mindbox по SMPP. Сравнение сделано — фавориты Unisender и P1SMS,
+        решение ждёт ответа Mindbox по тарифам.</p>
+        <dl class="io">
+          <div><dt>Порядок</dt><dd>Имя отправителя ~9 000 ₽/мес, шаблоны ~2 000 ₽/мес</dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>1С</h3><span class="tag">Мастер товаров</span></div>
+        <p>Источник товаров, цен и габаритов. Обмен построен на вебхуках: 1С сама сообщает
+        об изменении, мы не опрашиваем. Идентификатор — артикул, он же должен совпадать
+        с кодом товара в СДЭК.</p>
+        <dl class="io">
+          <div><dt>Получаем</dt><dd>SKU, название, описание, категорию, вес, габариты, фасеты, архивность</dd></div>
+          <div><dt>Цена</dt><dd>Не в карточке товара — отдельным прайс-листом для сайта</dd></div>
+        </dl>
+        <div class="flag">На первом релизе товары, скорее всего, заводятся руками: мастер-данные в 1С не заполнены.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Яндекс Метрика</h3><span class="tag">Аналитика</span></div>
+        <p>Режим электронной коммерции и контейнер dataLayer. Витрина пушит просмотр товара,
+        добавление в корзину и покупку — цели Метрика заводит сама.</p>
+        <dl class="io">
+          <div><dt>Когда</dt><dd>Вместе с корзиной и чекаутом, а не галочкой перед запуском</dd></div>
+        </dl>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Vendure глазами каждого</h2>
+    <p class="section-note">
+      Самый частый вопрос: «а что это вообще — Vendure, и как я с ним буду работать?»
+      Короткий ответ: это готовый бэкенд магазина, который мы не пишем, а настраиваем
+      и расширяем. Ниже — что он значит для каждого участника проекта.
+    </p>
+
+    <div class="cards">
+
+      <article class="card">
+        <div class="card-head"><h3>Если совсем просто</h3><span class="tag core">Аналогия</span></div>
+        <p>Vendure — как WordPress, только для магазинов и без готовой внешности.
+        WordPress ставят и получают блог с админкой; Vendure ставят и получают
+        <b>торговлю с админкой</b>: товары, варианты, цены, скидки, корзины, заказы,
+        покупатели, склады — всё уже написано, оттестировано и лежит в npm-пакете.</p>
+        <p>Разница с WordPress: страниц он не рисует вообще. Наружу торчит только API —
+        «спроси меня данными, отвечу данными». Внешность целиком наша.</p>
+        <p>Альтернатива, чтобы был понятен масштаб: без Vendure мы писали бы с нуля
+        корзину, пересчёт скидок, состояния заказов, резервирование остатков,
+        админку для менеджера — месяца три работы до первого заказа. С Vendure
+        это всё есть в день установки.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Я — разработчик</h3><span class="tag core">Наша команда</span></div>
+        <p>Для тебя Vendure — это <b>npm-зависимость + один конфиг + папка плагинов</b>.
+        Проект выглядит так:</p>
+        <dl class="io">
+          <div><dt>Ставим</dt><dd><span style="font-family:var(--mono);font-size:13px">npx @vendure/create</span> — поднимается сервер с Postgres, API и админкой. Это час, не неделя</dd></div>
+          <div><dt>Конфиг</dt><dd>один файл <span style="font-family:var(--mono);font-size:13px">vendure-config.ts</span>: какая база, какие способы оплаты и доставки, где лежат картинки, какие плагины включены</dd></div>
+          <div><dt>Пишем</dt><dd>только своё: плагин CloudPayments, плагин СДЭК, вход по OTP, джоб остатков. Каждый — папка с TypeScript-классами, которые Vendure сам подхватывает</dd></div>
+          <div><dt>Не пишем</dt><dd>корзину, заказы, скидки, каталог, админку — это ядро, оно обновляется как обычная зависимость</dd></div>
+        </dl>
+        <p>Рабочий день выглядит так: витрина (Next.js) шлёт GraphQL-запрос «добавь товар
+        в корзину» — Vendure сам проверит остаток, пересчитает скидки и вернёт корзину.
+        Твой код включается только в точках расширения: «как провести платёж»,
+        «сколько стоит доставка», «как проверить OTP-код».</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Заказчик / менеджер магазина</h3><span class="tag core">проекта</span></div>
+        <p>Заказчик код не видит. Его мир — <b>готовая админка</b> Vendure в браузере,
+        по адресу вида <span style="font-family:var(--mono);font-size:13px">admin.сайт клиента</span>:</p>
+        <dl class="io">
+          <div><dt>Товары</dt><dd>завести крем, загрузить фото, задать цену и объёмы — формой, как в любой CMS</dd></div>
+          <div><dt>Акции</dt><dd>«−15% на [линейка] до конца месяца» или промокод — конструктором условий, без разработчика</dd></div>
+          <div><dt>Заказы</dt><dd>список заказов, состав, статус, покупатель; отсюда же оформляется отмена</dd></div>
+          <div><dt>Коллекции</dt><dd>собрать «Системы ухода» или подборку на главную</dd></div>
+        </dl>
+        <p>Когда включится обмен с 1С, товары и цены начнут приезжать сами, и руками
+        останутся только акции, коллекции и контроль заказов.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Покупатель</h3><span class="tag">Не знает о Vendure</span></div>
+        <p>Видит только витрину на Next.js. Каждое его действие — «покажи каталог»,
+        «в корзину», «оформить» — это запрос витрины к Vendure Shop API. Vendure отвечает
+        данными, витрина рисует. Если Vendure упал — каталог не открывается, поэтому
+        он и живёт в двух экземплярах за балансировщиком.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Почему не «свой бэкенд» и не Bitrix</h3><span class="tag">Обоснование</span></div>
+        <p>Свой бэкенд — три месяца до первой корзины и вечная поддержка того, что
+        Vendure даёт бесплатно. Битрикс — монолит с PHP и своей вёрсткой, премиальный
+        дизайн проекта в него пришлось бы вбивать; headless-подход (Vendure отдаёт
+        данные, Next.js рисует что угодно) под готовый дизайн ложится без борьбы.
+        Плюс Vendure выбран договором — этот выбор сделан до нас, и он разумный.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Границы: Vendure ≠ всё</h3><span class="tag">Что он НЕ делает</span></div>
+        <dl class="io">
+          <div><dt>Не рисует</dt><dd>ни одной страницы — это Next.js</dd></div>
+          <div><dt>Не хранит тексты</dt><dd>«О бренде», системы ухода — это Payload</dd></div>
+          <div><dt>Не проводит деньги</dt><dd>только записывает результат — деньги ходят через CloudPayments</dd></div>
+          <div><dt>Не возит</dt><dd>доставка и склад — СДЭК</dd></div>
+          <div><dt>Не шлёт SMS</dt><dd>коды и письма — Mindbox</dd></div>
+        </dl>
+        <p>Vendure — узел, в котором всё это сходится: он владеет заказом и говорит
+        каждому сервису, что делать и когда.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Payload — вторая админка, для слов</h2>
+    <p class="section-note">
+      «Где-то должна быть CMS» — вот она. Payload и есть та самая CMS из договора.
+      Вопрос «зачем вторая система, если у Vendure уже есть админка» — правильный,
+      и у него простой ответ: Vendure ведёт <b>товары и деньги</b>, Payload ведёт
+      <b>слова и картинки страниц</b>.
+    </p>
+
+    <div class="cards">
+
+      <article class="card">
+        <div class="card-head"><h3>Готовая, не пишем</h3><span class="tag core">Продукт с полки</span></div>
+        <p>Payload — <b>существующий готовый продукт</b> (payloadcms.com), как WordPress
+        или Битрикс: движок, админка, редактор, черновики, загрузка файлов, API —
+        всё уже написано и оттестировано тысячами установок. Open source, бесплатный,
+        ставится npm-пакетом на наш сервер — не облако и не подписка.</p>
+        <p>Мы CMS <b>не разрабатываем — настраиваем</b>: как WordPress не пишут,
+        а делают под клиента тему и поля. Наша работа — конфиг структур контента,
+        небольшая настройка из оценки. Всё остальное Payload делает сам: из конфига
+        рождаются таблицы в базе, формы в админке и API наружу.</p>
+        <dl class="io">
+          <div><dt>Живёт</dt><dd>отдельным контейнером рядом с Vendure, со своей базой Postgres</dd></div>
+          <div><dt>Админка</dt><dd>по своему адресу, вроде <span style="font-family:var(--mono);font-size:13px">content.сайт клиента/admin</span></dd></div>
+        </dl>
+        <p style="font-size:13.5px;color:var(--ink-faint)">Так же устроен весь проект:
+        обе большие системы — Vendure и Payload — готовые. Наш собственный код — витрина
+        и плагины-переходники к СДЭК, CloudPayments, Mindbox, 1С. Стройка — «соединить
+        готовое», поэтому объём работ кратно меньше, чем при разработке с нуля.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Зачем, если есть админка Vendure</h3><span class="tag core">Разделение</span></div>
+        <p>Админка Vendure умеет только торговое: товар, цена, акция, заказ. А сайту
+        нужно много нетоварного: страница «О бренде», описания систем ухода, «Контакты»,
+        баннеры на главной, позже блог. В Vendure этому жить негде — пришлось бы
+        костылить. Payload для этого и создан.</p>
+        <p>Правило простое: <b>всё, что имеет цену — Vendure; всё, что читают — Payload.</b></p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Я — разработчик</h3><span class="tag core">Наша команда</span></div>
+        <p>Ты описываешь <b>структуры</b> контента кодом, один раз. Например, блок
+        «баннер»: картинка + заголовок + ссылка. Или страница «Система ухода»:
+        название + описание + список шагов. Это TypeScript-конфиг на пару десятков строк.</p>
+        <p>Payload из этого описания сам делает: таблицы в базе, формы в админке
+        и API наружу. Витрина спрашивает «дай содержимое главной» — получает JSON
+        с блоками — рисует. Черновики, версии и предпросмотр — из коробки.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Заказчик / маркетолог</h3><span class="tag core">проекта</span></div>
+        <p>Открывает админку Payload и <b>собирает страницу из готовых блоков</b>,
+        как из конструктора: добавить баннер, передвинуть секцию, поменять текст,
+        нажать «опубликовать». Разработчик не нужен. Захотели к акции лендинг —
+        маркетолог собирает его сам из тех блоков, что мы один раз сделали.</p>
+        <p>Итого у менеджера магазина два окна: товары и заказы — в Vendure,
+        тексты и страницы — в Payload. Доступы саппорта настраиваются в обоих.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Как это сходится на странице</h3><span class="tag">Витрина-сборщик</span></div>
+        <p>Одна и та же страница сайта пьёт из двух кранов. Главная: баннеры и текст
+        «что такое системный подход» — из Payload, а карусель товаров со свежими ценами
+        и наличием — из Vendure. Собирает всё витрина (Next.js): два запроса,
+        одна страница. Покупатель шва не видит.</p>
+        <dl class="io">
+          <div><dt>Ещё в Payload</dt><dd>по решению встречи 14.05 — заявки B2B (дистрибьюторы, косметологи, блогеры), пока нет CRM</dd></div>
+          <div><dt>Никогда в Payload</dt><dd>цены, товары, заказы — увидел цену в тексте страницы — это ошибка, цена живёт только в Vendure</dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Почему именно Payload</h3><span class="tag">Обоснование</span></div>
+        <p>Выбран договором, но выбор здравый: тот же язык, что и весь проект
+        (TypeScript/Node), та же база (Postgres), те же принципы (headless — отдаёт
+        данные, не рисует). Одна команда ведёт обе системы без переключения контекста.
+        Аналоги — Strapi, Directus — ничем принципиально не лучше, а меняться
+        среди проекта смысла нет.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Жизнь заказа — по шагам</h2>
+    <p class="section-note">
+      Один проход покупателя через всю систему, от появления товара до бухгалтерии.
+      Это тот самый «vertical slice», который должен заработать первым. Под каждым
+      шагом — конкретные сервисы и методы; <span style="color:var(--accent)">бирюзовым</span> —
+      то, что пишем мы, остальное — готовое.
+    </p>
+
+    <div class="steps">
+      <div class="step"><div><h4>Товар появляется в системе <span class="who">1С → импортёр → Vendure</span></h4>
+        <p>Менеджер клиента жмёт в 1С «Обмен с сайтом» — уезжает XML-выгрузка (CommerceML):
+        артикулы, названия, категории, вес и габариты, цены из прайс-листа, GTIN.
+        Наш импортёр разбирает её и заводит товары в Vendure. На самом старте, пока
+        данные в 1С не заполнены, товары заводятся руками в админке Vendure.</p><div class="tech"><span>1С:УТ 11 «Обмен с сайтом»</span><span>CommerceML 2.10 (XML)</span><span class="ours">наш импортёр (SAX)</span><span>Vendure Admin API</span></div></div></div>
+
+      <div class="step"><div><h4>Остатки подтягиваются со склада <span class="who">СДЭК ФФ → джоб → Vendure</span></h4>
+        <p>Товар физически лежит на складе СДЭК Фулфилмент. Раз в 15 минут фоновый джоб
+        спрашивает у их API «сколько чего осталось» и записывает числа в Vendure.
+        Vendure сам считает, что можно продавать: остаток минус зарезервированное
+        минус страховой порог.</p><div class="tech"><span>СДЭК Фулфилмент REST (seller.ffcdek.ru)</span><span class="ours">джоб BullMQ на Redis</span><span>Vendure StockLevel / outOfStockThreshold</span></div></div></div>
+
+      <div class="step"><div><h4>Покупатель ходит по витрине <span class="who">Next.js ← Vendure + Payload</span></h4>
+        <p>Открывает каталог — витрина спрашивает товары у Vendure, тексты у Payload,
+        картинки берёт из S3. Страница собирается на сервере и отдаётся готовой —
+        так её видит и Яндекс. Фильтры, поиск, карточка — всё данными из Vendure.</p><div class="tech"><span>Next.js 16 (SSR)</span><span>Vendure Shop API (GraphQL)</span><span>Payload REST</span><span>S3 Reg.ru + reverse-proxy</span></div></div></div>
+
+      <div class="step"><div><h4>Собирает корзину <span class="who">Vendure</span></h4>
+        <p>Первый товар в корзине = создан заказ в состоянии «набирается». Vendure сам
+        пересчитывает скидки и промокоды и не даёт положить больше, чем есть на складе.
+        Гость может собирать корзину без входа.</p><div class="tech"><span>Vendure Order (AddingItems)</span><span>Vendure Promotions</span><span>InsufficientStockError</span></div></div></div>
+
+      <div class="step"><div><h4>Входит по телефону <span class="who">Vendure → Mindbox → SMS</span></h4>
+        <p>Оформление требует входа. Покупатель вводит номер — наш бэкенд просит Mindbox
+        отправить код, Mindbox передаёт SMS через оператора-посредника. Код сошёлся —
+        аккаунта нет — создали и вошли. Гостевая корзина приклеилась к аккаунту.</p><div class="tech"><span class="ours">своя AuthenticationStrategy</span><span>Mindbox send-confirmation-code</span><span>SMPP-провайдер (P1SMS?)</span></div></div></div>
+
+      <div class="step"><div><h4>Выбирает доставку <span class="who">Vendure → СДЭК API</span></h4>
+        <p>Ввёл город — бэкенд спросил у СДЭК список пунктов выдачи и цену доставки
+        (проверено живьём: 17 тарифов, от 460 ₽ Москва→Питер). Цена доставки легла
+        в сумму заказа.</p><div class="tech"><span>СДЭК GET /v2/deliverypoints</span><span>СДЭК POST /v2/calculator/tarifflist</span><span class="ours">свой ShippingCalculator</span></div></div></div>
+
+      <div class="step"><div><h4>Платит <span class="who">браузер → CloudPayments</span></h4>
+        <p>Поверх страницы открывается форма CloudPayments. Карта — вводится прямо в неё,
+        наш сервер номера не видит. СБП — на телефоне ссылка в приложение банка,
+        на компьютере QR на экране. Перед списанием CloudPayments присылает нам «Check» —
+        мы сверяем сумму и можем отказать.</p><div class="tech"><span>CloudPayments PaymentBlocks (iframe)</span><span>СБП: qr/sbp/link · qr/sbp/image</span><span>вебхук Check</span></div></div></div>
+
+      <div class="step"><div><h4>Деньги подтверждаются <span class="who">CloudPayments → вебхук → Vendure</span></h4>
+        <p>Настоящее подтверждение — не «зелёный экранчик» в браузере, а вебхук «Pay»
+        с криптографической подписью, который CloudPayments шлёт нашему серверу.
+        Только по нему заказ переходит в «оплачен». Вебхук может прийти дважды —
+        обработчик узнаёт повтор и не делает ничего второй раз.</p><div class="tech"><span>вебхук Pay + HMAC (X-Content-HMAC)</span><span class="ours">свой PaymentMethodHandler</span><span>Vendure PaymentSettled</span></div></div></div>
+
+      <div class="step"><div><h4>Чек уходит в налоговую <span class="who">CloudKassir</span></h4>
+        <p>Облачная касса CloudPayments сама пробивает чек по составу заказа и шлёт его
+        в ФНС и покупателю на почту. Для маркированной косметики в чек попадает код
+        маркировки DataMatrix — поэтому заказ хранит не «крем ×2», а конкретные коды.</p><div class="tech"><span>CloudKassir (ФФД 1.2)</span><span>DataMatrix / RawMarkCode</span><span>ОФД → ФНС</span></div></div></div>
+
+      <div class="step"><div><h4>Заказ уезжает на склад <span class="who">Vendure → СДЭК</span></h4>
+        <p>По оплате создаём отправление в СДЭК: состав по артикулам, вес, габариты,
+        выбранный ПВЗ или адрес. СДЭК собирает посылку со своего склада и везёт.</p><div class="tech"><span>СДЭК POST /v2/orders</span><span>артикул = код СДЭК</span><span class="ours">идемпотентный externalOrderId</span></div></div></div>
+
+      <div class="step"><div><h4>Статусы идут сами <span class="who">СДЭК → вебхук → Vendure → покупатель</span></h4>
+        <p>«Собран», «передан в доставку», «в пути», «готов к выдаче», «вручён» —
+        СДЭК стучится вебхуком на каждую смену, покупатель видит статус в личном
+        кабинете. Отмена — только пока заказ не начали собирать, деньги возвращаются
+        после подтверждения от СДЭК.</p><div class="tech"><span>вебхук ORDER_STATUS</span><span class="ours">маппинг 16 статусов → 10</span><span>Vendure custom field cdekStatus</span></div></div></div>
+
+      <div class="step"><div><h4>Продажа возвращается в 1С <span class="who">сайт → 1С</span></h4>
+        <p>Бухгалтерии нужен учёт: продажи с сайта загружаются в 1С (штатный обмен умеет
+        принимать заказы и онлайн-оплаты и создавать «Эквайринговую операцию»).
+        Круг замкнулся: товар родился в 1С — продажа вернулась в 1С.</p><div class="tech"><span>«Обмен с сайтом» (заказы)</span><span>1С «Эквайринговая операция»</span></div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Как мы работаем с их 1С</h2>
+    <p class="section-note">
+      У клиента уже есть 1С (Управление торговлей) — там живут все товары, цены
+      и бухгалтерия. Мы в их 1С не лезем и ничего там не пишем. Обмен построен так,
+      чтобы на их стороне вообще не понадобился программист.
+    </p>
+
+    <figure>
+      <div class="figframe">
+        <svg viewBox="0 0 1080 300" role="img"
+             aria-label="Обмен с 1С: штатная выгрузка CommerceML из 1С уходит XML-файлами на наш приёмный endpoint, импортёр кладёт данные в очередь и заводит товары в Vendure; обратно с сайта в 1С уезжают заказы и оплаты.">
+          <defs>
+            <marker id="c-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+            </marker>
+            <marker id="c-ar-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+            </marker>
+          </defs>
+
+          <rect x="20" y="60" width="230" height="180" rx="3" fill="var(--surface-2)" stroke="var(--line)"/>
+          <text class="zone-l" x="34" y="48">Сторона клиента</text>
+          <rect x="40" y="80" width="190" height="64" rx="2" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+          <text class="n-title" x="135" y="106" text-anchor="middle">1С:УТ 11</text>
+          <text class="n-sub"   x="135" y="123" text-anchor="middle">товары · цены · учёт</text>
+          <rect x="40" y="160" width="190" height="58" rx="2" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.1"/>
+          <text class="n-title" x="135" y="184" text-anchor="middle">«Обмен с сайтом»</text>
+          <text class="n-sub"   x="135" y="201" text-anchor="middle">штатная кнопка, без кода</text>
+
+          <rect x="360" y="60" width="420" height="180" rx="3" fill="var(--surface-2)" stroke="var(--line)"/>
+          <text class="zone-l" x="374" y="48">Наша сторона</text>
+          <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1.1">
+            <rect x="380" y="80" width="170" height="58" rx="2"/>
+            <rect x="380" y="160" width="170" height="58" rx="2"/>
+            <rect x="590" y="118" width="170" height="64" rx="2"/>
+          </g>
+          <text class="n-title" x="465" y="104" text-anchor="middle">Приёмный endpoint</text>
+          <text class="n-sub"   x="465" y="121" text-anchor="middle">принимает XML-файлы</text>
+          <text class="n-title" x="465" y="184" text-anchor="middle">Импортёр</text>
+          <text class="n-sub"   x="465" y="201" text-anchor="middle">разбор · валидация · очередь</text>
+          <text class="n-title" x="675" y="144" text-anchor="middle">Vendure</text>
+          <text class="n-sub"   x="675" y="161" text-anchor="middle">товары · цены · остатки</text>
+
+          <rect x="850" y="96" width="200" height="108" rx="2" fill="var(--surface)" stroke="var(--external)" stroke-width="1.2"/>
+          <text class="n-title" x="950" y="128" text-anchor="middle">Витрина</text>
+          <text class="n-sub"   x="950" y="146" text-anchor="middle">каталог живёт из Vendure,</text>
+          <text class="n-sub"   x="950" y="162" text-anchor="middle">в 1С за товаром не ходит</text>
+
+          <g fill="none" stroke="var(--accent)" stroke-width="1.4" color="var(--accent)">
+            <path d="M135 144 L135 160"/>
+            <path d="M230 189 L320 189 L320 109 L380 109" marker-end="url(#c-ar-a)"/>
+            <path d="M465 138 L465 160" marker-end="url(#c-ar-a)"/>
+            <path d="M550 189 L570 189 L570 150 L590 150" marker-end="url(#c-ar-a)"/>
+            <path d="M760 150 L850 150" marker-end="url(#c-ar-a)"/>
+          </g>
+          <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" color="var(--ink-soft)">
+            <path d="M380 220 L340 220 L340 234 L135 234 L135 218" marker-end="url(#c-ar)"/>
+          </g>
+
+          <g class="edge-l acc">
+            <text x="252" y="180">CommerceML (XML)</text>
+            <text x="770" y="142">данные</text>
+          </g>
+          <g class="edge-l">
+            <text x="180" y="250">обратно: заказы и оплаты → «Эквайринговая операция»</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>
+        CommerceML — стандартный XML-формат 1С для обмена с интернет-магазинами,
+        выгружается штатной кнопкой. Кастомный код на стороне 1С не нужен —
+        это запасной второй этап, если штатного обмена не хватит по скорости.
+      </figcaption>
+    </figure>
+
+    <div class="cards" style="margin-top:24px">
+      <article class="card">
+        <div class="card-head"><h3>Что мы получаем из 1С</h3><span class="tag">Поток к нам</span></div>
+        <p>Артикул (главный идентификатор — он же должен совпадать с кодом в СДЭК),
+        название, описание, категорию, вес и габариты (без них СДЭК не посчитает
+        доставку), признаки для фильтров, архивность, GTIN для маркировки.</p>
+        <dl class="io">
+          <div><dt>Цена</dt><dd>не из карточки товара, а из отдельного прайс-листа для сайта — так решено на встрече с их 1С-ником</dd></div>
+          <div><dt>Фото</dt><dd>в 1С их нет — кладутся в S3 отдельно</dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h3>Что уезжает обратно</h3><span class="tag">Поток от нас</span></div>
+        <p>Заказы и онлайн-оплаты. Их 1С умеет принимать это штатно и создавать документ
+        «Эквайринговая операция» — бухгалтерия получает продажи без ручного ввода.
+        Внутренняя кухня 1С — резервы, склады, проводки — нас не касается: сайт для их
+        учёта выглядит как ещё один маркетплейс.</p>
+      </article>
+
+      <article class="card is-blocked">
+        <div class="card-head"><h3>Почему на старте — руками</h3><span class="tag risk">Реальность</span></div>
+        <p>В их 1С поля под фильтры созданы, но <b>не заполнены</b>: тип кожи, область
+        применения лежат во внутреннем файле и в 1С не перенесены. Пока клиент
+        не наполнит карточки, первые товары заводим руками в админке Vendure —
+        это решение их же встречи от 18.05.</p>
+        <div class="flag">Что попросить у клиента: заполнить мастер-данные, выбрать вид цены для сайта, дать GTIN по каждому SKU.</div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>На чём писать витрину</h2>
+    <p class="section-note">
+      Витрина пишется на <b>Next.js</b> — у Vendure ровно один официальный стартер,
+      и он на нём: входит в <span style="font-family:var(--mono);font-size:13px">@vendure/create</span> с версии 3.5.2.
+      Внутри уже есть каталог, карточка, поиск с фасетами, корзина, чекаут в четыре шага,
+      личный кабинет и Tailwind. Стартер клонирован и осмотрен: Next 16.3, React 19.2,
+      i18n из коробки — русский добавляется словарём.
+    </p>
+
+    <div class="cards" style="margin-top:20px">
+      <article class="card">
+        <div class="card-head"><h3>Почему Next.js</h3><span class="tag core">Решение</span></div>
+        <p>Стартер закрывает каркас основного объёма фронта: GraphQL-слой, типы,
+        чекаут и аккаунт уже написаны и поддерживаются командой Vendure. Дизайн проекта
+        всё равно натягивать, половина логики у нас своя — но начинать не с нуля.</p>
+        <dl class="io">
+          <div><dt>SEO</dt><dd>серверный рендер каталога и карточек нужен магазину по определению</dd></div>
+          <div><dt>Типы</dt><dd>контракт с бэкендом проверяет компилятор, а не глаза ревьюера</dd></div>
+          <div><dt>Передача</dt><dd>распространённый стек — команде клиента проще принять проект</dd></div>
+        </dl>
+      </article>
+
+      
+
+      <article class="card">
+        <div class="card-head"><h3>Грабли своего хостинга</h3><span class="tag">Next.js</span></div>
+        <p>Vercel не рассматриваем — персональные данные россиян обязаны лежать в РФ.
+        Хостим сами, и это добавляет четыре пункта в чек-лист.</p>
+        <dl class="io">
+          <div><dt>Сборка</dt><dd><span style="font-family:var(--mono);font-size:13px">output: 'standalone'</span> — иначе в образ уедет весь node_modules</dd></div>
+          <div><dt>Картинки</dt><dd><span style="font-family:var(--mono);font-size:13px">sharp</span> на glibc-Linux требует настройки аллокатора, иначе течёт память</dd></div>
+          <div><dt>Стриминг</dt><dd>nginx буферизует ответы — нужен <span style="font-family:var(--mono);font-size:13px">X-Accel-Buffering: no</span></dd></div>
+          <div><dt>Кеш</dt><dd>при двух инстансах кеш страниц должен быть общим</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Где это живёт</h2>
+    <p class="section-note">
+      Хостинг — Reg.ru, решение клиента (31.08). Всё в России, как требует закон
+      о персональных данных. У Reg.ru подтверждены managed-база и S3; Redis ставим
+      сами на VM, реестр образов берём внешний, CDN — вопрос в их сапорт (Q-062).
+    </p>
+
+    <figure>
+      <div class="figframe">
+        <svg viewBox="0 0 1120 470" role="img"
+             aria-label="Схема развёртывания: CI собирает образы и кладёт их в свой реестр (GitHub/GitLab registry); их забирают контейнеры Next.js, Vendure и Payload на серверах Reg.ru; данные лежат в managed PostgreSQL Reg.ru, Redis на VM и объектном хранилище S3. Docker Hub недоступен из России.">
+          <defs>
+            <marker id="d-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+            </marker>
+            <marker id="d-ar-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/>
+            </marker>
+          </defs>
+
+          <!-- cloud frame -->
+          <rect x="250" y="18" width="850" height="434" rx="3" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.4"/>
+          <text class="zone-l" x="266" y="42" fill="var(--accent)">Reg.ru (Reg.cloud) · Россия</text>
+
+          <!-- outside -->
+          <rect x="20" y="40" width="192" height="56" rx="2" fill="var(--alert-soft)" stroke="var(--alert)" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text class="n-title" x="116" y="64" text-anchor="middle" fill="var(--alert)">Docker Hub</text>
+          <text class="n-sub"   x="116" y="81" text-anchor="middle" fill="var(--alert)">недоступен из РФ</text>
+
+          <rect x="20" y="180" width="192" height="56" rx="2" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+          <text class="n-title" x="116" y="204" text-anchor="middle">CI сборки</text>
+          <text class="n-sub"   x="116" y="221" text-anchor="middle">образы и миграции</text>
+
+          <!-- registry -->
+          <rect x="282" y="62" width="228" height="52" rx="2" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+          <text class="n-title" x="396" y="84"  text-anchor="middle">Реестр образов</text>
+          <text class="n-sub"   x="396" y="101" text-anchor="middle">GitHub/GitLab registry — у Reg.ru своего нет</text>
+
+          <!-- apps -->
+          <rect x="282" y="146" width="228" height="278" rx="3" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+          <text class="n-sub" x="296" y="166">КОНТЕЙНЕРЫ</text>
+
+          <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1.1">
+            <rect x="298" y="178" width="196" height="52" rx="2"/>
+            <rect x="298" y="240" width="196" height="52" rx="2"/>
+            <rect x="298" y="302" width="196" height="52" rx="2"/>
+            <rect x="298" y="364" width="196" height="46" rx="2"/>
+          </g>
+          <text class="n-title" x="396" y="200" text-anchor="middle">Next.js</text>
+          <text class="n-sub"   x="396" y="217" text-anchor="middle">витрина · 2 инстанса</text>
+          <text class="n-title" x="396" y="262" text-anchor="middle">Vendure server</text>
+          <text class="n-sub"   x="396" y="279" text-anchor="middle">GraphQL · 2 инстанса</text>
+          <text class="n-title" x="396" y="324" text-anchor="middle">Vendure worker</text>
+          <text class="n-sub"   x="396" y="341" text-anchor="middle">джобы и вебхуки</text>
+          <text class="n-title" x="396" y="392" text-anchor="middle">Payload CMS</text>
+
+          <!-- data -->
+          <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2">
+            <rect x="566" y="178" width="204" height="52" rx="2"/>
+            <rect x="566" y="252" width="204" height="52" rx="2"/>
+            <rect x="566" y="326" width="204" height="52" rx="2"/>
+          </g>
+          <text class="n-title" x="668" y="200" text-anchor="middle">Managed PostgreSQL</text>
+          <text class="n-sub"   x="668" y="217" text-anchor="middle">DBaaS Reg.ru · базы Vendure и Payload</text>
+          <text class="n-title" x="668" y="274" text-anchor="middle">Redis</text>
+          <text class="n-sub"   x="668" y="291" text-anchor="middle">на VM — managed нет (Q-062)</text>
+          <text class="n-title" x="668" y="348" text-anchor="middle">Object Storage</text>
+          <text class="n-sub"   x="668" y="365" text-anchor="middle">фото и видео товаров</text>
+
+          <!-- cdn -->
+          <rect x="828" y="326" width="184" height="52" rx="2" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+          <text class="n-title" x="920" y="348" text-anchor="middle">CDN / reverse-proxy</text>
+          <text class="n-sub"   x="920" y="365" text-anchor="middle">CDN у Reg.ru не подтверждён</text>
+
+          <!-- edges -->
+          <g fill="none" stroke="currentColor" stroke-width="1.2" color="var(--ink-soft)">
+            <path d="M212 208 L248 208 L248 88 L282 88" marker-end="url(#d-ar)"/>
+            <path d="M396 114 L396 146" marker-end="url(#d-ar)"/>
+            <path d="M494 204 L566 204" marker-end="url(#d-ar)"/>
+            <path d="M494 266 L530 266 L530 204 L566 204"/>
+            <path d="M494 328 L530 328 L530 278 L566 278" marker-end="url(#d-ar)"/>
+            <path d="M494 387 L540 387 L540 352 L566 352" marker-end="url(#d-ar)"/>
+            <path d="M770 352 L828 352" marker-end="url(#d-ar)"/>
+            <path d="M1012 352 L1090 352" marker-end="url(#d-ar)"/>
+          </g>
+          <g fill="none" stroke="var(--alert)" stroke-width="1.4" stroke-dasharray="4 3" color="var(--alert)">
+            <path d="M116 96 L116 180" marker-end="url(#d-ar)" stroke="var(--alert)"/>
+          </g>
+
+          <g class="edge-l">
+            <text x="228" y="126">push образов</text>
+            <text x="404" y="140">pull</text>
+            <text x="502" y="196">данные</text>
+            <text x="502" y="308">кеш</text>
+            <text x="778" y="344">origin</text>
+            <text x="1016" y="344">в браузер</text>
+          </g>
+          <g class="edge-l alr">
+            <text x="130" y="146">зеркалирование</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>
+        Зачем тут Docker Hub: наши контейнеры строятся на базовых образах
+        (<code>node</code>, <code>postgres</code>, <code>redis</code>), которые по умолчанию
+        лежат именно там — а из России он не отдаёт. Обход: CI на GitHub Actions
+        (вне РФ, Hub ему доступен) собирает образы и кладёт в GitHub/GitLab registry;
+        серверы Reg.ru тянут только оттуда и к Hub не ходят вообще. «Зеркалирование» —
+        разовое копирование нужных базовых образов к себе, не постоянный процесс.
+        Всё, что хранит персональные данные, остаётся в российском контуре.
+      </figcaption>
+    </figure>
+
+    <div class="cards" style="margin-top:24px">
+      <article class="card">
+        <div class="card-head"><h3>Сколько ресурсов просит Vendure</h3><span class="tag">Из документации</span></div>
+        <p>Сервер и воркер в покое — 200–300 МБ каждый, практический минимум 512 МБ
+        на процесс.</p>
+        <p><b>Почему Vendure два.</b> «Два сервера» — это не две железки, а одна
+        и та же программа, запущенная двумя копиями. Нужны они как <b>две кассы
+        в магазине</b>: с одной кассой каждая пересменка — магазин закрыт; с двумя —
+        пересменки по очереди, очередь не замечает. Наша «пересменка» — выкладка новой
+        версии: копию надо остановить и запустить заново, 30–60 секунд. С одной копией
+        сайт в это время не открывается — а выкладки бывают каждый день. С двумя
+        балансировщик просто шлёт всех во вторую, пока первая обновляется; то же при
+        падении. Вторая копия стоит ~1 ГБ памяти — копейки против брошенных корзин.
+        Нагрузка ни при чём: при стартовой нагрузке магазина хватило бы и одной —
+        две нужны, чтобы сайт не мигал. Следствие — Redis: у двух копий память
+        на сессии и кеш должна быть общая, иначе копия Б «не вспомнит» покупателя
+        с копии А.</p>
+        <dl class="io">
+          <div><dt>Vendure</dt><dd>2 сервера + 1 воркер, по 1 ГБ</dd></div>
+          <div><dt>Next.js</dt><dd>2 инстанса по 1 ГБ</dd></div>
+          <div><dt>Payload</dt><dd>1 инстанс, 1 ГБ</dd></div>
+          <div><dt>Postgres</dt><dd>2 vCPU / 4 ГБ на старте</dd></div>
+        </dl>
+        <p style="font-size:13.5px;color:var(--ink-faint)">Ориентир под ожидаемую нагрузку магазина. Уточняется нагрузочным тестом до запуска.</p>
+      </article>
+
+      <article class="card is-blocked">
+        <div class="card-head"><h3>Зачем Redis</h3><span class="tag risk">Не отложить</span></div>
+        <p>Redis — сверхбыстрая память, общая для всех наших серверов. У нас она решает
+        две конкретные задачи:</p>
+        <dl class="io">
+          <div><dt>Очередь</dt><dd>«сходи за остатками через 15 минут», «повтори упавший запрос к СДЭК», «отправь событие в Mindbox» — задания лежат в очереди (BullMQ), и любой свободный воркер их разбирает. Упал воркер — задание не потерялось, его подхватят после рестарта</dd></div>
+          <div><dt>Общий кеш</dt><dd>серверов Vendure два: чтобы оба видели одни и те же сессии и кешированные данные, память должна быть общей, а не внутри каждого процесса</dd></div>
+        </dl>
+        <p>Поэтому «добавим потом» не работает: без Redis второй сервер Vendure просто
+        не поднять — они разойдутся по сессиям и задвоят задания.</p>
+        <div class="flag">В оценке Redis не заложен — это инфраструктура, а не фича. У Reg.cloud managed-Redis не подтверждён — ставим сами на VM (Q-062).</div>
+      </article>
+
+      <article class="card is-blocked">
+        <div class="card-head"><h3>Зачем свой реестр образов</h3><span class="tag risk">Внешние условия</span></div>
+        <p>Приложение едет на сервер упакованным в Docker-образ — «коробку» со всем
+        нужным внутри. Реестр (registry) — это склад таких коробок: CI собрал образ,
+        положил на склад, сервер забрал и запустил. Обычно складом служит Docker Hub.</p>
+        <p><b>Но Docker Hub с марта 2026 из России не работает</b> — 403, 429, скорость
+        в килобайтах, сборки падают. Поэтому склад нужен свой: зеркалируем базовые
+        образы и храним свои. У Reg.cloud своего реестра нет (не подтверждён) —
+        берём GitHub/GitLab registry или спрашиваем сапорт.</p>
+        <dl class="io">
+          <div><dt>152-ФЗ</dt><dd>первичная база с данными россиян — физически в РФ; реестр образов данных не содержит, ему можно жить где угодно</dd></div>
+          <div><dt>Оператор ПД</dt><dd>регистрация в Роскомнадзоре, согласие, политика — зона клиента</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>От чего эта схема зависит</h2>
+    <p class="section-note">
+      Семь решений ещё не приняты. Пока схема нарисована по одному из вариантов —
+      здесь видно, по какому именно и что изменится, если выберут иначе.
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Вопрос</th><th>Развилка</th><th>Как нарисовано</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="q">Q-047</td><td>Есть ли у СДЭК API остатков</td><td>Отдельный узел, помечен блокером</td></tr>
+          <tr><td class="q">Q-001</td><td>Стек витрины</td><td>Next.js на официальном стартере — принято</td></tr>
+          <tr><td class="q">Q-002</td><td>Где разворачиваем</td><td>Reg.ru целиком (менеджер, 31.08) — подтвердить письменно</td></tr>
+          <tr><td class="q">Q-023</td><td>Отдельный интеграционный слой или плагины</td><td>Плагины внутри Vendure</td></tr>
+          <tr><td class="q">Q-051</td><td>Виджет оплаты или редирект</td><td>Виджет поверх страницы</td></tr>
+          <tr><td class="q">Q-041</td><td>Виджет СДЭК или свой список ПВЗ</td><td>Свой список через API</td></tr>
+          <tr><td class="q">Q-052</td><td>Статусы заказа в процессе Vendure или в поле</td><td>Дефолтный процесс, статус в поле</td></tr>
+          <tr><td class="q">Q-050</td><td>Где считаются скидки</td><td>В Vendure; Mindbox только коммуникации</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    28.08.2026 · карта — docs/system-map.md · интеграции — docs/integrations/ · стек и деплой — docs/stack-research.md
+  </footer>
+
+</div>
+
+</body>
+</html>
