@@ -486,15 +486,16 @@
       <article class="card">
         <div class="card-head"><h3>PostgreSQL, Redis, S3</h3><span class="tag">Хранилища</span></div>
         <p>Три хранилища — три разных вида данных. Всё это <b>не наши программы,
-        а место, где живут данные наших программ</b>. Физически всё — на площадке российского провайдера (требование закона о персональных данных).</p>
+        а место, где живут данные наших программ</b>. Физически всё — на площадке
+        Reg.ru, в России (требование закона о персональных данных).</p>
         <dl class="io">
-          <div><dt>PostgreSQL</dt><dd>база данных: товары, заказы, клиенты — всё важное. <b>Где лежит:</b> заказываем у провайдера готовый «managed»-кластер — они сами следят за ним, делают бэкапы и обновления, мы только подключаемся строкой доступа. Баз будет две: одна для Vendure, одна для Payload</dd></div>
-          <div><dt>Redis</dt><dd>быстрая память: очередь задач и общий кеш для нескольких серверов. <b>Где лежит:</b> у провайдера готового Redis нет — ставим сами на арендованный сервер (VPS) рядом с приложениями, это одна команда в Docker</dd></div>
-          <div><dt>S3</dt><dd>склад файлов: фото и видео товаров. <b>Где лежит:</b> готовая услуга провайдера «Объектное хранилище» — заводим бакет (папку) и получаем ключи доступа; Vendure и Payload складывают туда файлы сами, покупатель получает картинки по прямым ссылкам</dd></div>
+          <div><dt>PostgreSQL</dt><dd>база данных: товары, заказы, клиенты — всё важное. <b>Где лежит:</b> заказываем у Reg.ru готовый «managed»-кластер — они сами следят за ним, делают бэкапы и обновления, мы только подключаемся строкой доступа. Баз будет две: одна для Vendure, одна для Payload</dd></div>
+          <div><dt>Redis</dt><dd>быстрая память: очередь задач и общий кеш для нескольких серверов. <b>Где лежит:</b> у Reg.ru готового Redis нет — ставим сами на арендованный сервер (VPS) рядом с приложениями, это одна команда в Docker</dd></div>
+          <div><dt>S3</dt><dd>склад файлов: фото и видео товаров. <b>Где лежит:</b> готовая услуга Reg.ru «Объектное хранилище» — заводим бакет (папку) и получаем ключи доступа; Vendure и Payload складывают туда файлы сами, покупатель получает картинки по прямым ссылкам</dd></div>
         </dl>
-        <p>Как это выглядит на сервере: арендуем у провайдера виртуальные машины, на них
+        <p>Как это выглядит на сервере: арендуем у Reg.ru виртуальные машины, на них
         в Docker-контейнерах крутятся наши приложения (витрина, Vendure, Payload, Redis),
-        а база и файлы — отдельными услугами провайдера рядом. Картинка целиком —
+        а база и файлы — отдельными услугами Reg.ru рядом. Картинка целиком —
         в разделе «Где это живёт» ниже.</p>
       </article>
 
@@ -1051,7 +1052,7 @@
       <div class="step"><div><h4>Покупатель ходит по витрине <span class="who">Next.js ← Vendure + Payload</span></h4>
         <p>Открывает каталог — витрина спрашивает товары у Vendure, тексты у Payload,
         картинки берёт из S3. Страница собирается на сервере и отдаётся готовой —
-        так её видит и Яндекс. Фильтры, поиск, карточка — всё данными из Vendure.</p><div class="tech"><span>Next.js 16 (SSR)</span><span>Vendure Shop API (GraphQL)</span><span>Payload REST</span><span>S3 провайдер + reverse-proxy</span></div></div></div>
+        так её видит и Яндекс. Фильтры, поиск, карточка — всё данными из Vendure.</p><div class="tech"><span>Next.js 16 (SSR)</span><span>Vendure Shop API (GraphQL)</span><span>Payload REST</span><span>S3 Reg.ru + reverse-proxy</span></div></div></div>
 
       <div class="step"><div><h4>Собирает корзину <span class="who">Vendure</span></h4>
         <p>Первый товар в корзине = создан заказ в состоянии «набирается». Vendure сам
@@ -1251,15 +1252,15 @@
   <section>
     <h2>Где это живёт</h2>
     <p class="section-note">
-      Хостинг — российский облачный провайдер (по договору клиента). Всё в России, как требует закон
-      о персональных данных. У провайдера подтверждены managed-база и S3; Redis ставим
+      Хостинг — Reg.ru, решение клиента (31.08). Всё в России, как требует закон
+      о персональных данных. У Reg.ru подтверждены managed-база и S3; Redis ставим
       сами на VM, реестр образов берём внешний, CDN — вопрос в их сапорт (Q-062).
     </p>
 
     <figure>
       <div class="figframe">
         <svg viewBox="0 0 1120 470" role="img"
-             aria-label="Схема развёртывания: CI собирает образы и кладёт их в свой реестр (GitHub/GitLab registry); их забирают контейнеры Next.js, Vendure и Payload на серверах хостинга; данные лежат в managed PostgreSQL провайдера, Redis на VM и объектном хранилище S3. Docker Hub недоступен из России.">
+             aria-label="Схема развёртывания: CI собирает образы и кладёт их в свой реестр (GitHub/GitLab registry); их забирают контейнеры Next.js, Vendure и Payload на серверах Reg.ru; данные лежат в managed PostgreSQL Reg.ru, Redis на VM и объектном хранилище S3. Docker Hub недоступен из России.">
           <defs>
             <marker id="d-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
@@ -1271,7 +1272,7 @@
 
           <!-- cloud frame -->
           <rect x="250" y="18" width="850" height="434" rx="3" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.4"/>
-          <text class="zone-l" x="266" y="42" fill="var(--accent)">провайдер (провайдер) · Россия</text>
+          <text class="zone-l" x="266" y="42" fill="var(--accent)">Reg.ru (Reg.cloud) · Россия</text>
 
           <!-- outside -->
           <rect x="20" y="40" width="192" height="56" rx="2" fill="var(--alert-soft)" stroke="var(--alert)" stroke-width="1.4" stroke-dasharray="4 3"/>
@@ -1285,7 +1286,7 @@
           <!-- registry -->
           <rect x="282" y="62" width="228" height="52" rx="2" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
           <text class="n-title" x="396" y="84"  text-anchor="middle">Реестр образов</text>
-          <text class="n-sub"   x="396" y="101" text-anchor="middle">GitHub/GitLab registry — у провайдера своего нет</text>
+          <text class="n-sub"   x="396" y="101" text-anchor="middle">GitHub/GitLab registry — у Reg.ru своего нет</text>
 
           <!-- apps -->
           <rect x="282" y="146" width="228" height="278" rx="3" fill="none" stroke="var(--line)" stroke-width="1.2"/>
@@ -1312,7 +1313,7 @@
             <rect x="566" y="326" width="204" height="52" rx="2"/>
           </g>
           <text class="n-title" x="668" y="200" text-anchor="middle">Managed PostgreSQL</text>
-          <text class="n-sub"   x="668" y="217" text-anchor="middle">DBaaS провайдера · базы Vendure и Payload</text>
+          <text class="n-sub"   x="668" y="217" text-anchor="middle">DBaaS Reg.ru · базы Vendure и Payload</text>
           <text class="n-title" x="668" y="274" text-anchor="middle">Redis</text>
           <text class="n-sub"   x="668" y="291" text-anchor="middle">на VM — managed нет (Q-062)</text>
           <text class="n-title" x="668" y="348" text-anchor="middle">Object Storage</text>
@@ -1321,7 +1322,7 @@
           <!-- cdn -->
           <rect x="828" y="326" width="184" height="52" rx="2" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
           <text class="n-title" x="920" y="348" text-anchor="middle">CDN / reverse-proxy</text>
-          <text class="n-sub"   x="920" y="365" text-anchor="middle">CDN у провайдера не подтверждён</text>
+          <text class="n-sub"   x="920" y="365" text-anchor="middle">CDN у Reg.ru не подтверждён</text>
 
           <!-- edges -->
           <g fill="none" stroke="currentColor" stroke-width="1.2" color="var(--ink-soft)">
@@ -1356,7 +1357,7 @@
         (<code>node</code>, <code>postgres</code>, <code>redis</code>), которые по умолчанию
         лежат именно там — а из России он не отдаёт. Обход: CI на GitHub Actions
         (вне РФ, Hub ему доступен) собирает образы и кладёт в GitHub/GitLab registry;
-        серверы хостинга тянут только оттуда и к Hub не ходят вообще. «Зеркалирование» —
+        серверы Reg.ru тянут только оттуда и к Hub не ходят вообще. «Зеркалирование» —
         разовое копирование нужных базовых образов к себе, не постоянный процесс.
         Всё, что хранит персональные данные, остаётся в российском контуре.
       </figcaption>
@@ -1398,7 +1399,7 @@
         </dl>
         <p>Поэтому «добавим потом» не работает: без Redis второй сервер Vendure просто
         не поднять — они разойдутся по сессиям и задвоят задания.</p>
-        <div class="flag">В оценке Redis не заложен — это инфраструктура, а не фича. У провайдер managed-Redis не подтверждён — ставим сами на VM (Q-062).</div>
+        <div class="flag">В оценке Redis не заложен — это инфраструктура, а не фича. У Reg.cloud managed-Redis не подтверждён — ставим сами на VM (Q-062).</div>
       </article>
 
       <article class="card is-blocked">
@@ -1408,7 +1409,7 @@
         положил на склад, сервер забрал и запустил. Обычно складом служит Docker Hub.</p>
         <p><b>Но Docker Hub с марта 2026 из России не работает</b> — 403, 429, скорость
         в килобайтах, сборки падают. Поэтому склад нужен свой: зеркалируем базовые
-        образы и храним свои. У провайдер своего реестра нет (не подтверждён) —
+        образы и храним свои. У Reg.cloud своего реестра нет (не подтверждён) —
         берём GitHub/GitLab registry или спрашиваем сапорт.</p>
         <dl class="io">
           <div><dt>152-ФЗ</dt><dd>первичная база с данными россиян — физически в РФ; реестр образов данных не содержит, ему можно жить где угодно</dd></div>
@@ -1433,7 +1434,7 @@
         <tbody>
           <tr><td class="q">Q-047</td><td>Есть ли у СДЭК API остатков</td><td>Отдельный узел, помечен блокером</td></tr>
           <tr><td class="q">Q-001</td><td>Стек витрины</td><td>Next.js на официальном стартере — принято</td></tr>
-          <tr><td class="q">Q-002</td><td>Где разворачиваем</td><td>российский облачный провайдер — выбран клиентом</td></tr>
+          <tr><td class="q">Q-002</td><td>Где разворачиваем</td><td>Reg.ru целиком (менеджер, 31.08) — подтвердить письменно</td></tr>
           <tr><td class="q">Q-023</td><td>Отдельный интеграционный слой или плагины</td><td>Плагины внутри Vendure</td></tr>
           <tr><td class="q">Q-051</td><td>Виджет оплаты или редирект</td><td>Виджет поверх страницы</td></tr>
           <tr><td class="q">Q-041</td><td>Виджет СДЭК или свой список ПВЗ</td><td>Свой список через API</td></tr>
